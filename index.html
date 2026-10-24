@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT N5 Platform | Learn & Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchPage('home')">
+                <span class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">JLPT Hub</span>
+                <h1 class="font-bold text-slate-900 text-lg">日本語プラットフォーム</h1>
+            </div>
+            
+            <nav class="flex items-center space-x-4">
+                <div class="flex space-x-1 sm:space-x-2 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="switchPage('home')" id="nav-home" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-xs transition-all cursor-pointer">Home</button>
+                    <button onclick="switchPage('notes')" id="nav-notes" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Notes</button>
+                    <button onclick="switchPage('quiz')" id="nav-quiz" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Mock Test</button>
+                </div>
+
+                <div id="auth-area">
+                    <button onclick="openAuthModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors cursor-pointer">Sign In</button>
+                </div>
+                <div id="user-display" class="hidden items-center space-x-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-xl">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="user-mobile-text"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <!-- PAGE 1: HOME / ABOUT -->
+        <div id="page-home" class="space-y-10 py-4">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">N5 日本語 ワークシート by Prem.B</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Master Japanese with Worksheets and More</h2>
+                <p class="text-slate-600 text-base sm:text-lg">Practice N5 grammar, sentence assembly, and reading comprehension questions directly from your study notes.</p>
+                <div class="flex justify-center space-x-4 pt-2">
+                    <button onclick="switchPage('notes')" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors cursor-pointer text-sm">View Notes</button>
+                    <button onclick="switchPage('quiz')" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer text-sm">Take Mock Test</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 max-w-2xl mx-auto">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-lg">📖</div>
+                    <h3 class="font-bold text-slate-900 text-lg">My Study Notes</h3>
+                    <p class="text-slate-600 text-sm">N5 日本語 ワークシート curated for exam preparation.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">📝</div>
+                    <h3 class="font-bold text-slate-900 text-lg">Mock Test</h3>
+                    <p class="text-slate-600 text-sm">Interactive assessment loaded with your worksheet questions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: NOTES HUB -->
+        <div id="page-notes" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">N5 日本語 ワークシート</h2>
+                    <p class="text-slate-600 text-sm mt-1">by Prem.B</p>
+                </div>
+                <span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-1 rounded-full uppercase">Private Hub</span>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h3 class="font-bold text-slate-900 text-lg">N5の日本語の文法の練習のためにこのワークシートにあるもんだいをこたえてください。</h3>
+                <p class="text-xs text-slate-500">Includes 1番 (Grammar), 2番 (Sentence Assembly), and 3番 (Reading Comprehension).</p>
+            </div>
+        </div>
+
+        <!-- PAGE 3: MOCK TEST -->
+        <div id="page-quiz" class="hidden grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+                
+                <!-- Welcome Screen -->
+                <div id="welcome-screen" class="space-y-6">
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-bold text-slate-900">JLPT N5 Practice Assessment</h2>
+                        <p class="text-slate-600 text-sm sm:text-base">Testing based exclusively on your PDF worksheet.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm text-slate-700">
+                        <div class="flex justify-between font-medium border-b border-slate-200 pb-2">
+                            <span>Total Questions</span>
+                            <span class="text-slate-900" id="total-q-count">13 Questions</span>
+                        </div>
+                        <div class="flex justify-between font-medium">
+                            <span>Time Limit</span>
+                            <span class="text-slate-900">None (Untimed)</span>
+                        </div>
+                    </div>
+                    <button onclick="startQuiz()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-3.5 px-6 rounded-xl transition-all cursor-pointer">
+                        Start Mock Test
+                    </button>
+                </div>
+
+                <!-- Question Screen -->
+                <div id="question-screen" class="hidden space-y-6">
+                    <div class="flex justify-between items-center text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-3">
+                        <span id="question-section-tag">Section 1</span>
+                        <span id="question-counter">Question 1 of 13</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div id="reading-passage-box" class="hidden bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-xl text-sm leading-relaxed whitespace-pre-line"></div>
+                        <h3 id="question-title" class="text-lg sm:text-xl font-semibold text-slate-900 leading-snug"></h3>
+                    </div>
+                    <div id="options-container" class="space-y-3 pt-2"></div>
+                    <div class="flex justify-between items-center pt-6 border-t border-slate-100 mt-8">
+                        <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Previous</button>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer">Next Question</button>
+                    </div>
+                </div>
+
+                <!-- Results Screen -->
+                <div id="results-screen" class="hidden space-y-6 text-center py-6">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">🎉</div>
+                    <h2 class="text-2xl font-bold text-slate-900">Test Completed!</h2>
+                    <div class="inline-block bg-slate-50 border border-slate-200 rounded-2xl p-6 my-4">
+                        <span class="text-xs uppercase tracking-wider font-bold text-slate-400 block mb-1">Final Score</span>
+                        <span id="score-display" class="text-4xl font-extrabold text-rose-600">0 / 13</span>
+                    </div>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="restartQuiz()" class="bg-rose-600 text-white font-semibold py-2.5 px-6 rounded-xl text-sm cursor-pointer">Retake Test</button>
+                        <button onclick="showReview()" class="bg-slate-100 text-slate-700 font-semibold py-2.5 px-6 rounded-xl text-sm cursor-pointer">Review Answers</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quiz Sidebar -->
+            <div class="space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider">Question Navigator</h3>
+                    <div id="palette-grid" class="grid grid-cols-5 gap-2"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Mobile Number ID Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-xl">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-900">Mobile Number ID Login</h3>
+                <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">✕</button>
+            </div>
+            
+            <div id="auth-step-1" class="space-y-4">
+                <p class="text-xs text-slate-500">Enter your mobile number to sign in or register your ID.</p>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Mobile Number</label>
+                    <div class="flex space-x-2">
+                        <span class="px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 flex items-center">+91</span>
+                        <input type="tel" id="mobile-input" maxlength="10" placeholder="9876543210" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-rose-600">
+                    </div>
+                </div>
+                <button onclick="sendOtp()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl text-sm cursor-pointer">Get Verification Code</button>
+            </div>
+
+            <div id="auth-step-2" class="hidden space-y-4">
+                <p class="text-xs text-slate-500">Enter the verification code sent to <span id="sent-mobile-display" class="font-semibold text-slate-800"></span>.<br><span class="text-emerald-600 font-medium">(Simulated Code: Type <strong class="underline">1234</strong>)</span></p>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">4-Digit Code</label>
+                    <input type="text" id="otp-input" maxlength="4" placeholder="1234" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm text-center tracking-widest font-bold text-lg focus:outline-rose-600">
+                </div>
+                <button onclick="verifyOtp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm cursor-pointer">Verify & Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-6 shadow-xl">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                <h3 class="font-bold text-xl text-slate-900">Answer Review</h3>
+                <button onclick="closeReview()" class="text-slate-400 font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="review-content" class="space-y-6 text-left"></div>
+            <div class="pt-4 border-t border-slate-100 text-right">
+                <button onclick="closeReview()" class="bg-slate-900 text-white px-5 py-2 rounded-xl text-sm font-semibold cursor-pointer">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logic and Questions -->
+    <script>
+        const questions = [
+            // 1番
+            {
+                section: "1番 (Grammar)",
+                title: "1. わたしのへやのまど [  ] ふじ山が見えます。",
+                options: ["を", "から", "へ", "と"],
+                answer: 1, 
+                explanation: "Correct Answer: 2 (から)."
+            },
+            {
+                section: "1番 (Grammar)",
+                title: "2. わたしはここですってですか。",
+                options: ["から", "もいい", "ください", "います"],
+                answer: 1, 
+                explanation: "Correct Answer: 2 (もいい)."
+            },
+            {
+                section: "1番 (Grammar)",
+                title: "3. プレムさんは友だち [  ] 会いました。",
+                options: ["は", "を", "に", "へ"],
+                answer: 2, 
+                explanation: "Correct Answer: 3 (に)."
+            },
+            {
+                section: "1番 (Grammar)",
+                title: "4. プラナブくんは学校 [  ] べんきょうしている。",
+                options: ["で", "に", "が", "を"],
+                answer: 0, 
+                explanation: "Correct Answer: 1 (で)."
+            },
+            {
+                section: "1番 (Grammar)",
+                title: "5. 日本のカメラは高いです [  ]、かいました。",
+                options: ["を", "は", "ので", "が"],
+                answer: 3, 
+                explanation: "Correct Answer: 4 (が)."
+            },
+
+            // 2番 (文の組み立て)
+            {
+                section: "2番 (文の組み立て)",
+                title: "1. あの [ ____ __*__ _____ _____ ] 、今は 見ません。",
+                options: ["テレビばんぐみ", "すき", "が", "ですが"],
+                answer: 2, 
+                explanation: "Correct Answer: 3 (が)."
+            },
+            {
+                section: "2番 (文の組み立て)",
+                title: "2. きのうは、[ ____ ____ __*__ ____ ] ですか。",
+                options: ["おしえた", "先生が", "ことは", "なん"],
+                answer: 2, 
+                explanation: "Correct Answer: 3 (ことは)."
+            },
+            {
+                section: "2番 (文の組み立て)",
+                title: "3. あなたは [ _____ _____ _____ __*__ ]。",
+                options: ["かえりますか", "いつ", "日本", "へ"],
+                answer: 1, 
+                explanation: "Correct Answer: 2 (いつ)."
+            },
+            {
+                section: "2番 (文の組み立て)",
+                title: "4. ぼくは [ _____ __*__ _____ _____ ] しています。",
+                options: ["八年", "日本語を", "べんきょう", "ぐらい"],
+                answer: 0, 
+                explanation: "Correct Answer: 1 (八年)."
+            },
+            {
+                section: "2番 (文の組み立て)",
+                title: "5. ななかさんは [ __*__ ____ ____ ____ ]。",
+                options: ["日本人", "と", "だ", "おもいます"],
+                answer: 0, 
+                explanation: "Correct Answer: 1 (日本人)."
+            },
+
+            // 3番 (どっかい)
+            {
+                section: "3番 (どっかい)",
+                passage: "これはわたしの文章です。\nおはよう。わたしはラムです。わたしはTIという学校でべんきょうしています。わたしのしゅみはピアノをひくことです。ひまな [ 1 ] すいえいします。わたしはアニメが大好きです。アニメで見る日本のせいかつが大好き [ 2 ]、日本語をべんきょうしています。日本語がじょうずになった [ 3 ]、日本に行きます。",
+                title: "1. Blank [ 1 ] の答えはどれですか。",
+                options: ["ところ", "とき", "です"],
+                answer: 1, 
+                explanation: "Correct Answer: 2 (とき)."
+            },
+            {
+                section: "3番 (どっかい)",
+                passage: "これはわたしの文章です。\nおはよう。わたしはラムです。わたしはTIという学校でべんきょうしています。わたしのしゅみはピアノをひくことです。ひまな [ 1 ] すいえいします。わたしはアニメが大好きです。アニメで見る日本のせいかつが大好き [ 2 ]、日本語をべんきょうしています。日本語がじょうずになった [ 3 ]、日本に行きます。",
+                title: "2. Blank [ 2 ] の答えはどれですか。",
+                options: ["それから", "そして", "でも"],
+                answer: 0, 
+                explanation: "Correct Answer: 1 (それから)."
+            },
+            {
+                section: "3番 (どっかい)",
+                passage: "これはわたしの文章です。\nおはよう。わたしはラムです。わたしはTIという学校でべんきょうしています。わたしのしゅみはピアノをひくことです。ひまな [ 1 ] すいえいします。わたしはアニメが大好きです。アニメで見る日本のせいかつが大好き [ 2 ]、日本語をべんきょうしています。日本語がじょうずになった [ 3 ]、日本に行きます。",
+                title: "3. Blank [ 3 ] の答えはどれですか。",
+                options: ["から", "後で", "とき"],
+                answer: 1, 
+                explanation: "Correct Answer: 2 (後で)."
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById('total-q-count').innerText = `${questions.length} Questions`;
+        });
+
+        function switchPage(page) {
+            ['home', 'notes', 'quiz'].forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                const nav = document.getElementById(`nav-${p}`);
+                if(el) el.classList.add('hidden');
+                if(nav) nav.className = "px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+            });
+
+            const targetPage = document.getElementById(`page-${page}`);
+            const targetNav = document.getElementById(`nav-${page}`);
+            if(targetPage) targetPage.classList.remove('hidden');
+            if(targetNav) targetNav.className = "px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-xs transition-all cursor-pointer";
+
+            if(page === 'quiz') {
+                targetPage.classList.add('grid');
+            }
+        }
+
+        // Mobile ID Auth Logic
+        let activeMobile = "";
+        function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
+        function closeAuthModal() { 
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('auth-step-1').classList.remove('hidden');
+            document.getElementById('auth-step-2').classList.add('hidden');
+        }
+
+        function sendOtp() {
+            const num = document.getElementById('mobile-input').value.trim();
+            if(num.length < 10) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+            activeMobile = num;
+            document.getElementById('sent-mobile-display').innerText = `+91 ${num}`;
+            document.getElementById('auth-step-1').classList.add('hidden');
+            document.getElementById('auth-step-2').classList.remove('hidden');
+        }
+
+        function verifyOtp() {
+            const code = document.getElementById('otp-input').value.trim();
+            if(code !== "1234") {
+                alert("Incorrect code. Please type 1234 for verification.");
+                return;
+            }
+            document.getElementById('auth-area').classList.add('hidden');
+            const display = document.getElementById('user-display');
+            display.classList.remove('hidden');
+            display.classList.add('flex');
+            document.getElementById('user-mobile-text').innerText = `+91 ${activeMobile}`;
+            closeAuthModal();
+        }
+
+        let currentIdx = 0;
+        let userAnswers = [];
+
+        function startQuiz() {
+            userAnswers = new Array(questions.length).fill(null);
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('question-screen').classList.remove('hidden');
+            buildPalette();
+            loadQuestion(0);
+        }
+
+        function buildPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            questions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `palette-btn-${idx}`;
+                btn.innerText = idx + 1;
+                btn.className = `h-9 rounded-lg font-semibold text-xs cursor-pointer ${idx === currentIdx ? 'ring-2 ring-rose-600 bg-rose-50 text-rose-700' : userAnswers[idx] !== null ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600'}`;
+                btn.onclick = () => loadQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            let q = questions[idx];
+            document.getElementById('question-section-tag').innerText = q.section;
+            document.getElementById('question-counter').innerText = `Question ${idx + 1} of ${questions.length}`;
+            document.getElementById('question-title').innerText = q.title;
+
+            let passageBox = document.getElementById('reading-passage-box');
+            if (q.passage) { passageBox.innerText = q.passage; passageBox.classList.remove('hidden'); } else { passageBox.classList.add('hidden'); }
+
+            let optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, optIdx) => {
+                let isSelected = userAnswers[idx] === optIdx;
+                let btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border font-medium text-sm cursor-pointer flex items-center space-x-3 ${isSelected ? 'border-rose-600 bg-rose-50 text-rose-900' : 'border-slate-200 bg-white hover:bg-slate-50'}`;
+                btn.innerHTML = `<span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold ${isSelected ? 'bg-rose-600 text-white border-rose-600' : 'border-slate-300'}">${optIdx + 1}</span><span>${opt}</span>`;
+                btn.onclick = () => { userAnswers[currentIdx] = optIdx; loadQuestion(currentIdx); };
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('prev-btn').style.visibility = idx === 0 ? 'hidden' : 'visible';
+            let nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = idx === questions.length - 1 ? 'Submit Test' : 'Next Question';
+            nextBtn.onclick = idx === questions.length - 1 ? finishQuiz : () => loadQuestion(currentIdx + 1);
+
+            questions.forEach((_, i) => {
+                let pBtn = document.getElementById(`palette-btn-${i}`);
+                if (pBtn) pBtn.className = `h-9 rounded-lg font-semibold text-xs cursor-pointer ${i === currentIdx ? 'ring-2 ring-rose-600 bg-rose-50 text-rose-700' : userAnswers[i] !== null ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600'}`;
+            });
+        }
+
+        function prevQuestion() { if (currentIdx > 0) loadQuestion(currentIdx - 1); }
+
+        function finishQuiz() {
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            let score = userAnswers.reduce((acc, ans, idx) => acc + (ans === questions[idx].answer ? 1 : 0), 0);
+            document.getElementById('score-display').innerText = `${score} / ${questions.length}`;
+        }
+
+        function restartQuiz() {
+            userAnswers = new Array(questions.length).fill(null);
+            document.getElementById('results-screen').classList.add('hidden');
+            startQuiz();
+        }
+
+        function showReview() {
+            let content = document.getElementById('review-content');
+            content.innerHTML = '';
+            questions.forEach((q, idx) => {
+                let userAns = userAnswers[idx];
+                let isCorrect = userAns === q.answer;
+                content.innerHTML += `
+                    <div class="p-4 rounded-xl border border-slate-200 space-y-1 text-sm">
+                        <div class="flex justify-between font-semibold text-xs uppercase tracking-wider text-slate-400">
+                            <span>Q${idx + 1}. ${q.section}</span>
+                            <span class="${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>
+                        </div>
+                        <div class="font-medium text-slate-900">${q.title}</div>
+                        <div class="text-xs text-slate-600 pt-1">Your Answer: <span class="font-semibold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${userAns !== null ? `${userAns + 1}. ${q.options[userAns]}` : 'None'}</span> | Correct: <span class="font-semibold">${q.answer + 1}. ${q.options[q.answer]}</span></div>
+                    </div>
+                `;
+            });
+            document.getElementById('review-modal').classList.remove('hidden');
+        }
+
+        function closeReview() { document.getElementById('review-modal').classList.add('hidden'); }
+    </script>
+</body>
+</html>
